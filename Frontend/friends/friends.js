@@ -52,9 +52,7 @@ async function searchUsers(username) {
   render();
 
   try {
-    const url = new URL(FRIENDS_CONFIG.searchUrl);
-    url.searchParams.set('username', username);
-
+    const url = new URL(FRIENDS_CONFIG.searchUrl, window.location.origin);    url.searchParams.set('username', username);
     const result = await request(url.href);
 
     if (!Array.isArray(result.users)) {
