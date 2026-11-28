@@ -70,7 +70,10 @@ const register = async (req,res)=>{
         })
 
         res.cookie('token', token, {
-            httpOnly: true
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 7 * 24 * 60 * 60* 1000
         })
 
         res.status(201).json({
@@ -112,7 +115,10 @@ const login = async (req,res) =>{
         await user.save();
 
         res.cookie('token', token, {
-            httpOnly: true
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 7 * 24 * 60 * 60* 1000
         })
 
         //Sending success response
