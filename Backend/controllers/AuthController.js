@@ -52,6 +52,9 @@ const register = async (req,res)=>{
             email,
             password: hashedPassword,
             token,
+            tokenExpiresAt: new Date(
+                Date.now() + 7 * 24 * 60 * 60 * 1000
+            ),
             birthDate,
             gender,
             height:{
@@ -90,55 +93,83 @@ const register = async (req,res)=>{
 
 }
 
-const login = async (req,res) =>{
-    try{
-        const {email, password} = req.body;
-        //Find user
-        const user = await User.findOne({email});
-        if(!user){
+const login = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        // Find user
+        const user = await User.findOne({ email });
+
+        if (!user) {
             return res.status(400).json({
                 message: 'Invalid email or password.'
-            })
+            });
         }
 
-        //Compare password
-        const passwordMatch = await crypt.compare(password, user.password);
-        if(!passwordMatch){
+        // Compare password
+        const passwordMatch = await crypt.compare(
+            password,
+            user.password
+        );
+
+        if (!passwordMatch) {
             return res.status(400).json({
-                message:'Invalid email or password.'
-            })
+                message: 'Invalid email or password.'
+            });
         }
 
-        // Token generation
-        const token = crypto.randomBytes(32).toString("hex")
-        user.token = token;
-        await user.save();
+        const now = new Date();
+
+        // Reuse existing token if it is still valid
+        let token;
+
+        if (
+            user.token &&
+            user.tokenExpiresAt &&
+            user.tokenExpiresAt > now
+        ) {
+            token = user.token;
+        } else {
+            // Generate a new token if missing or expired
+            token = crypto.randomBytes(32).toString("hex");
+
+            user.token = token;
+            user.tokenExpiresAt = new Date(
+                now.getTime() + 7 * 24 * 60 * 60 * 1000
+            );
+
+            await user.save();
+        }
+
+        // Calculate remaining token lifetime
+        const remainingTime = user.tokenExpiresAt.getTime() - now.getTime();
 
         res.cookie('token', token, {
             httpOnly: true,
             secure: true,
             sameSite: "none",
-            maxAge: 7 * 24 * 60 * 60* 1000
-        })
+            maxAge: remainingTime
+        });
 
-        //Sending success response
-        res.status(200).json({
+        return res.status(200).json({
             message: 'Login successful.',
-            userId: user._id,
-        })
-    }catch(e){
+            userId: user._id
+        });
+
+    } catch (e) {
         res.status(500).json({
             message: 'Server error',
-            error: e.message  
-        })
+            error: e.message
+        });
     }
-}
+};
 
 const logout = (req, res) => {
     res.clearCookie('token', {
         httpOnly: true,
-        secure: false,
-        sameSite: 'lax'
+        secure: true,
+        sameSite: "none",
+        path: "/"
     });
 
     res.status(200).json({
@@ -202,11 +233,18 @@ const changePassword = async (req, res) => {
         const token = crypto.randomBytes(32).toString('hex');
         user.token = token;
 
+        user.tokenExpiresAt = new Date(
+            Date.now() + 7 * 24 * 60 * 60 * 1000
+        );
+
         await user.save();
 
         // Update authentication cookie
         res.cookie('token', token, {
-            httpOnly: true
+            httpOnly: true,
+            secure: true,
+            sameSite: "none",
+            maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
         return res.status(200).json({
@@ -396,6 +434,9 @@ const resetPassword = async (req, res) => {
         user.resetToken = null;
         user.resetTokenExpires = null;
 
+        user.token = null;
+        user.tokenExpiresAt = null;
+        
         await user.save();
 
         res.status(200).json({

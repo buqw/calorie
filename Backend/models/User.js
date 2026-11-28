@@ -35,6 +35,11 @@ const userSchema = new Schema({
       sparse: true
     },
 
+    tokenExpiresAt: {
+        type: Date,
+        default: null
+    },
+
     resetPasswordCode: {
       type: String,
       default: null
