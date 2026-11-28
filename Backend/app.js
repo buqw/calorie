@@ -36,6 +36,7 @@ app.use('/api/friends', friendsRoutes);
 const chatbotRoutes = require('./routes/chatbotRoutes');
 app.use('/api/chatbot', chatbotRoutes);
 
+const PORT = process.env.PORT || 3000;
 // MongoDB Connection
 mongoose.connect(process.env.Mongo_URI)
     .then(()=>{
@@ -45,6 +46,6 @@ mongoose.connect(process.env.Mongo_URI)
         console.log(e)
     })
 
-app.listen(3000,()=>{
+app.listen(PORT,()=>{
     console.log("Listening on port 3000")
 })
