@@ -10,7 +10,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use(cors({
-    origin: "https://calorie-dun.vercel.app/",
+    origin: "https://calorie-dun.vercel.app",
     credentials: true
 }));
 
