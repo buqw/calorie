@@ -192,36 +192,43 @@ function requirePhoto() { if (!photoFile) throw new Error("Choose a meal photo f
 
 // ===== 5. API contracts: change these adapters to match your backend =====
 function mapAnalysisResponse(response) {
-  const data = response.data || response;
+    const data = response.data || response;
+    const nutrition = data.nutrition;
 
-  const nutrition = data.nutrition;
-
-  if (!nutrition || typeof nutrition !== "object") {
-    throw new Error("Analysis did not return nutrition data.");
-  }
-
-  const result = {};
-
-  nutritionKeys.forEach(function (key) {
-    const value = nutrition[key];
-
-    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
-      throw new Error("Analysis returned an invalid " + key + " value.");
+    if (!nutrition || typeof nutrition !== "object") {
+        throw new Error("Analysis did not return nutrition data.");
     }
 
-    result[key] = value;
-  });
+    const result = {};
 
-  const ingredients = data.ingredients;
+    nutritionKeys.forEach(function (key) {
+        const value = nutrition[key];
 
-  if (!Array.isArray(ingredients) || ingredients.length === 0) {
-    throw new Error("Analysis did not return any ingredients.");
-  }
+        if (
+            typeof value !== "number" ||
+            !Number.isFinite(value) ||
+            value < 0
+        ) {
+            throw new Error("Analysis returned an invalid " + key + " value.");
+        }
 
-  return {
-    nutrition: result,
-    ingredients: ingredients
-  };
+        result[key] = value;
+    });
+
+    // Preserve vitamins and minerals from AI analysis
+    result.vitamins = nutrition.vitamins || {};
+    result.minerals = nutrition.minerals || {};
+
+    const ingredients = data.ingredients;
+
+    if (!Array.isArray(ingredients) || ingredients.length === 0) {
+        throw new Error("Analysis did not return any ingredients.");
+    }
+
+    return {
+        nutrition: result,
+        ingredients: ingredients
+    };
 }
 
 function buildSavePayload(metadata, nutrition, ingredients) {
@@ -314,6 +321,11 @@ async function saveMeal(event) {
     const metadata = collectMetadata();
     if (method !== "nutrition" && !analysisReady) throw new Error("Analyze and review your meal before adding it.");
     const nutrition = collectNutrition();
+
+    if (method !== "nutrition" && analysisNutrition) {
+        nutrition.vitamins = analysisNutrition.vitamins || {};
+        nutrition.minerals = analysisNutrition.minerals || {};
+    }
     if (method === "photo") {
       body = photoFormData(metadata, nutrition, analysisIngredients);
     } else {
