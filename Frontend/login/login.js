@@ -4,8 +4,8 @@
 // Preview mode is intentional: credentials are not accepted as a real login.
 // Configure real endpoints when your Express backend is ready.
 const LOGIN_CONFIG = {
-  loginUrl: "http://127.0.0.1:3000/api/auth/login",          // Example: "/api/auth/login"
-  forgotPasswordUrl: "http://127.0.0.1:3000/api/auth/forgotPassword", // Example: "/api/auth/forgot-password"
+  loginUrl: "https://calorie1.onrender.com/api/auth/login",          // Example: "/api/auth/login"
+  forgotPasswordUrl: "https://calorie1.onrender.com/api/auth/forgotPassword", // Example: "/api/auth/forgot-password"
   dashboardUrl: "../dashboard/dashboard.html",      // Example: "dashboard.html"
 };
 const loginForm = document.querySelector("#login-form");

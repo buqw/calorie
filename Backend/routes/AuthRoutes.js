@@ -12,6 +12,7 @@ const {
     deleteAccount
 } = require('../controllers/AuthController')
 
+
 router.post("/register", register);
 router.post('/login',login);
 router.post('/logout', authMiddleware, logout);
@@ -20,4 +21,16 @@ router.post('/forgotPassword', forgotPassword);
 router.post('/verifyResetCode', verifyResetCode);
 router.post('/resetPassword', resetPassword)
 router.delete('/deleteAccount',authMiddleware,deleteAccount);
+
+router.get('/me', authMiddleware, (req, res) => {
+    res.status(200).json({
+        authenticated: true,
+        user: {
+            _id: req.user._id,
+            username: req.user.username,
+            email: req.user.email
+        }
+    });
+});
+
 module.exports = router;

@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calorie</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f0f7f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #0c2023;
+        }
+
+        .loading-card {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            min-height: 430px;
+            background: #ffffff;
+            border: 1.5px solid #d6e9d9;
+            border-radius: 17px;
+            box-shadow: 0 10px 35px rgba(30, 100, 65, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 50px 25px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 45px;
+            z-index: 1;
+        }
+
+        .logo-text {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #0c2023;
+        }
+
+        .leaves {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .leaf {
+            width: 31px;
+            height: 51px;
+            background: #85c485;
+            border-radius: 100% 0 100% 0;
+            transform: rotate(-35deg);
+        }
+
+        .leaf:nth-child(2) {
+            height: 65px;
+            width: 35px;
+            background: #087e50;
+            transform: rotate(5deg);
+        }
+
+        .content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .content h2 {
+            font-size: 27px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .content p {
+            color: #788b8e;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .spinner {
+            width: 43px;
+            height: 43px;
+            border: 4px solid #dceee0;
+            border-top-color: #16865a;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            margin: 0 auto 18px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: #16865a;
+            font-weight: 600;
+        }
+
+        .decoration {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .decoration.top {
+            top: -85px;
+            left: -65px;
+            transform: rotate(-30deg);
+        }
+
+        .decoration.bottom {
+            bottom: -85px;
+            right: -65px;
+            transform: rotate(145deg);
+        }
+
+        .decoration span {
+            position: absolute;
+            width: 75px;
+            height: 130px;
+            background: #a9ceb4;
+            border-radius: 100% 0 100% 0;
+        }
+
+        .decoration span:nth-child(1) {
+            transform: rotate(0deg);
+            left: 0;
+        }
+
+        .decoration span:nth-child(2) {
+            transform: rotate(45deg);
+            left: 65px;
+            top: 25px;
+            width: 60px;
+            height: 105px;
+        }
+
+        @media (max-width: 500px) {
+            .loading-card {
+                min-height: 380px;
+            }
+
+            .logo-text {
+                font-size: 42px;
+            }
+
+            .content h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="loading-card">
+
+        <div class="decoration top">
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="decoration bottom">
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="logo">
+            <div class="leaves">
+                <span class="leaf"></span>
+                <span class="leaf"></span>
+            </div>
+            <span class="logo-text">Calorie</span>
+        </div>
+
+        <div class="content">
+            <h2>Welcome to Calorie!</h2>
+            <p>Your nutrition journey starts here.</p>
+
+            <div class="spinner"></div>
+
+            <div class="loading-text">
+                Checking your account...
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:3000";
+
+        async function checkAuth() {
+            try {
+                const response = await fetch(
+                    `${API_URL}/api/auth/me`,
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (response.ok) {
+                    window.location.replace(
+                        "./dashboard/dashboard.html"
+                    );
+                } else if (response.status === 401) {
+                    window.location.replace(
+                        "./Welcome/index.html"
+                    );
+                } else {
+                    document.querySelector(".loading-text").textContent =
+                        "Something went wrong. Please try again.";
+                }
+
+            } catch (error) {
+                console.error(error);
+
+                document.querySelector(".loading-text").textContent =
+                    "Unable to connect to server.";
+            }
+        }
+
+        checkAuth();
+    </script>
+
+</body>
+</html>

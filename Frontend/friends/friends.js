@@ -2,13 +2,13 @@
 
 // Enter your backend URLs. All displayed data comes from the API.
 const FRIENDS_CONFIG = {
-  friendsUrl: 'http://127.0.0.1:3000/api/friends',         // GET -> { friends: [...] }
-  requestsUrl: 'http://127.0.0.1:3000/api/friends/requests',        // GET -> { requests: [...] }
-  searchUrl: 'http://127.0.0.1:3000/api/friends/search',
-  progressUrl: 'http://127.0.0.1:3000/api/friends/progress',        // GET ?friendId=... -> { progress: {...} }
-  actionUrl: 'http://127.0.0.1:3000/api/friends/action',          // POST { action, friendId } or { action, requestId }
-  sendRequestUrl: 'http://127.0.0.1:3000/api/friends/request',
-  logoutUrl: 'http://127.0.0.1:3000/api/auth/logout',          // POST; backend should clear its session cookie
+  friendsUrl: 'https://calorie1.onrender.com/api/friends',         // GET -> { friends: [...] }
+  requestsUrl: 'https://calorie1.onrender.com/api/friends/requests',        // GET -> { requests: [...] }
+  searchUrl: 'https://calorie1.onrender.com/api/friends/search',
+  progressUrl: 'https://calorie1.onrender.com/api/friends/progress',        // GET ?friendId=... -> { progress: {...} }
+  actionUrl: 'https://calorie1.onrender.com/api/friends/action',          // POST { action, friendId } or { action, requestId }
+  sendRequestUrl: 'https://calorie1.onrender.com/api/friends/request',
+  logoutUrl: 'https://calorie1.onrender.com/api/auth/logout',          // POST; backend should clear its session cookie
   credentials: 'include',
   getHeaders: () => ({})  // Optional authentication headers; never embed secret keys.
 };
