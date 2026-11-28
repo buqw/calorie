@@ -3,13 +3,13 @@
 // ===== 1. Connect your existing backend here =====
 // null endpoints = clearly labeled local preview, without server actions.
 const PROFILE_CONFIG = {
-  getProfileUrl: "https://calorie1.onrender.com/api/profile",    // Set the actual GET route that returns { user: {...} }.
-  updateProfileUrl: "https://calorie1.onrender.com/api/profile", // Your screenshot uses PUT /api/profile.
-  changePasswordUrl: "https://calorie1.onrender.com/api/auth/changePassword",
+  getProfileUrl: "/api/profile",    // Set the actual GET route that returns { user: {...} }.
+  updateProfileUrl: "/api/profile", // Your screenshot uses PUT /api/profile.
+  changePasswordUrl: "/api/auth/changePassword",
   changePasswordMethod: "POST",
-  deleteAccountUrl: "https://calorie1.onrender.com/api/auth/deleteAccount",
+  deleteAccountUrl: "/api/auth/deleteAccount",
   deleteAccountMethod: "DELETE",
-  logoutUrl: "https://calorie1.onrender.com/api/auth/logout",
+  logoutUrl: "/api/auth/logout",
   loginPage: "../login/login.html",
   getAuthHeaders: () => ({}), // Add Authorization here if your API uses a bearer token.
   routes: {

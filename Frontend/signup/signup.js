@@ -4,7 +4,7 @@
 // null = working frontend preview; no account is created.
 // Connect your Express routes here when the backend is ready.
 const CONFIG = {
-  registerUrl: "https://calorie1.onrender.com/api/auth/register", // Example: "/api/auth/register"
+  registerUrl: "/api/auth/register", // Example: "/api/auth/register"
   profileUrl: null,  // Example: "/api/users/me/profile"
   loginUrl: "../login/login.html",
   dashboardUrl: "../dashboard/dashboard.html",

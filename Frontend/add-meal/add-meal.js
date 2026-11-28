@@ -2,10 +2,10 @@
 // ===== 1. Connect your actual backend endpoints here. =====
 // These POST contracts are documented in ADD-MEAL-README.txt; adapt if yours differ.
 const MEAL_API = {
-  saveUrl: "https://calorie1.onrender.com/api/meals/saveReviewedMeal",
-  analyzeIngredientsUrl: "https://calorie1.onrender.com/api/meals/analyzeIngredients",
-  analyzePhotoUrl: "https://calorie1.onrender.com/api/meals/analyzeImage",
-  logoutUrl: "https://calorie1.onrender.com/api/auth/logout",
+  saveUrl: "/api/meals/saveReviewedMeal",
+  analyzeIngredientsUrl: "/api/meals/analyzeIngredients",
+  analyzePhotoUrl: "/api/meals/analyzeImage",
+  logoutUrl: "/api/auth/logout",
   credentials: "include",
   getHeaders: function () { return {}; }, // Use the same auth headers as Dashboard.
 };

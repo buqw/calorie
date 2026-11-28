@@ -2,8 +2,8 @@
 // Switch mode to "api" when your backend is ready. No OpenAI key belongs here.
 const CHAT_CONFIG = {
   mode: "api", // "mock" or "api"
-  apiUrl: "https://calorie1.onrender.com/api/chatbot",
-  logoutUrl: "https://calorie1.onrender.com/api/auth/logout",
+  apiUrl: "/api/chatbot",
+  logoutUrl: "/api/auth/logout",
   credentials: "include",
   getHeaders: function () { return {}; }, // Existing app authentication headers.
   timeoutMs: 30000,

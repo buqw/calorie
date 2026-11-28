@@ -2,13 +2,13 @@
 
 // Enter your backend URLs. All displayed data comes from the API.
 const FRIENDS_CONFIG = {
-  friendsUrl: 'https://calorie1.onrender.com/api/friends',         // GET -> { friends: [...] }
-  requestsUrl: 'https://calorie1.onrender.com/api/friends/requests',        // GET -> { requests: [...] }
-  searchUrl: 'https://calorie1.onrender.com/api/friends/search',
-  progressUrl: 'https://calorie1.onrender.com/api/friends/progress',        // GET ?friendId=... -> { progress: {...} }
-  actionUrl: 'https://calorie1.onrender.com/api/friends/action',          // POST { action, friendId } or { action, requestId }
-  sendRequestUrl: 'https://calorie1.onrender.com/api/friends/request',
-  logoutUrl: 'https://calorie1.onrender.com/api/auth/logout',          // POST; backend should clear its session cookie
+  friendsUrl: '/api/friends',         // GET -> { friends: [...] }
+  requestsUrl: '/api/friends/requests',        // GET -> { requests: [...] }
+  searchUrl: '/api/friends/search',
+  progressUrl: '/api/friends/progress',        // GET ?friendId=... -> { progress: {...} }
+  actionUrl: '/api/friends/action',          // POST { action, friendId } or { action, requestId }
+  sendRequestUrl: '/api/friends/request',
+  logoutUrl: '/api/auth/logout',          // POST; backend should clear its session cookie
   credentials: 'include',
   getHeaders: () => ({})  // Optional authentication headers; never embed secret keys.
 };

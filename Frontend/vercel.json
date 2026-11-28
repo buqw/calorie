@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://calorie1.onrender.com/api/$1"
+    }
+  ]
+}

@@ -18,9 +18,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 "use strict";
 // ===== 1. Put your API URLs here. No mock nutrition data is used. =====
 const API_CONFIG = {
-  dashboardUrl: "https://calorie1.onrender.com/api/dashboard", // e.g. "http://localhost:3000/api/dashboard"
-  userUrl: "https://calorie1.onrender.com/api/profile",      // Optional: profile/gamification endpoint if not in dashboard response.
-  logoutUrl: "https://calorie1.onrender.com/api/auth/logout",    // Optional POST endpoint for ending the real session.
+  dashboardUrl: "/api/dashboard", // e.g. "http://localhost:3000/api/dashboard"
+  userUrl: "/api/profile",      // Optional: profile/gamification endpoint if not in dashboard response.
+  logoutUrl: "/api/auth/logout",    // Optional POST endpoint for ending the real session.
   credentials: "include", // Cookie authentication.
   getHeaders: function () { return {}; }, // Bearer auth? Return { Authorization: "Bearer " + yourExistingToken }.
 };

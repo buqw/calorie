@@ -1,8 +1,8 @@
 "use strict";
 // Connect your backend here. The response contract is in HISTORY-README.txt.
 const HISTORY_API = {
-  historyUrl: "https://calorie1.onrender.com/api/meals/getMeals", // GET returns { success: true, meals: [...] }
-  logoutUrl: "https://calorie1.onrender.com/api/auth/logout", // POST; use the same logout endpoint as your other pages.
+  historyUrl: "/api/meals/getMeals", // GET returns { success: true, meals: [...] }
+  logoutUrl: "/api/auth/logout", // POST; use the same logout endpoint as your other pages.
   credentials: "include",
   getHeaders: function () { return {}; }, // Supply your existing auth headers.
 };
